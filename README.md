@@ -1,2 +1,0 @@
-# BLOODWORLDSURVIVOR
-BLOODWORLDの世界観から始まるサバイバーである、みんな生き残ろうね❤
