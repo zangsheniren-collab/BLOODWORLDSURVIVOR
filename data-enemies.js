@@ -1,0 +1,13 @@
+window.BW_GAME_DATA=window.BW_GAME_DATA||{};
+window.BW_GAME_DATA.enemies=Object.freeze({
+ shade:{id:"shade",name:"血蝕の影",unlockLevel:1,threat:1,hp:31,speed:54,damage:8,xp:1,weight:8,radius:10,scale:1,color:"#a94d70",light:"#e48aa2",dark:"#492036",visual:"shade",behavior:"chase"},
+ runner:{id:"runner",name:"飢走の影",unlockLevel:3,threat:1,hp:25,speed:84,damage:6,xp:1,weight:5.5,radius:8,scale:.88,color:"#b75b81",light:"#f09ab2",dark:"#54243e",visual:"runner",behavior:"runner"},
+ stalker:{id:"stalker",name:"追跡者",unlockLevel:5,threat:2,hp:58,speed:62,damage:10,xp:2,weight:4.5,radius:11,scale:1.05,color:"#8b609d",light:"#d6a4df",dark:"#382044",visual:"stalker",behavior:"stalker"},
+ brute:{id:"brute",name:"血塊の守り手",unlockLevel:7,threat:3,hp:132,speed:36,damage:18,xp:4,weight:2.4,radius:15,scale:1.42,color:"#9a465e",light:"#e39aac",dark:"#3c182a",visual:"brute",behavior:"chase",elite:true},
+ armor:{id:"armor",name:"血晶甲殻",unlockLevel:9,threat:3,hp:156,speed:38,damage:15,xp:5,weight:2.3,radius:14,scale:1.28,color:"#9a6945",light:"#e4c27e",dark:"#3e2b25",visual:"armor",behavior:"guard",armor:.28,elite:true},
+ leaper:{id:"leaper",name:"跳躍異形",unlockLevel:12,threat:4,hp:98,speed:58,damage:14,xp:4,weight:2.1,radius:12,scale:1.12,color:"#b45a47",light:"#f6a078",dark:"#4c2229",visual:"leaper",behavior:"leaper"},
+ spitter:{id:"spitter",name:"血液砲手",unlockLevel:15,threat:4,hp:112,speed:32,damage:14,xp:5,weight:1.8,radius:12,scale:1.12,color:"#a34e9a",light:"#e69bd9",dark:"#3d1c46",visual:"spitter",behavior:"ranged"},
+ medic:{id:"medic",name:"血脈司祭",unlockLevel:18,threat:5,hp:148,speed:37,damage:15,xp:7,weight:1.5,radius:13,scale:1.18,color:"#668c78",light:"#b9e6aa",dark:"#233a36",visual:"medic",behavior:"medic"},
+ reaper:{id:"reaper",name:"黒爪の刈手",unlockLevel:22,threat:6,hp:218,speed:76,damage:21,xp:9,weight:1.1,radius:14,scale:1.25,color:"#65728e",light:"#c5d0e8",dark:"#20283c",visual:"reaper",behavior:"reaper",elite:true},
+ aberrant:{id:"aberrant",name:"異基底の異形",unlockLevel:25,threat:7,hp:390,speed:52,damage:29,xp:14,weight:.8,radius:17,scale:1.55,color:"#477e9a",light:"#a4f0ed",dark:"#172c43",visual:"aberrant",behavior:"aberrant",armor:.12,elite:true}
+});
