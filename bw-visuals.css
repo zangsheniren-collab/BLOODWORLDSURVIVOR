@@ -1,0 +1,149 @@
+/* BLOODWORLD : SURVIVAL — visual expansion pack */
+:root {
+  --bwfx-cyan: #76e9ff;
+  --bwfx-red: #ff465f;
+  --bwfx-gold: #ffcb72;
+  --bwfx-violet: #b58cff;
+  --bwfx-panel: rgba(8, 13, 24, .88);
+}
+
+.bwfx-effect-layer,
+.bwfx-scene-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.bwfx-effect-layer { z-index: 4; overflow: visible; }
+.bwfx-scene-canvas { z-index: 2; }
+.bwfx-scene-host { position: relative; isolation: isolate; }
+.bwfx-scene-host > .bwfx-effect-layer { position: absolute; z-index: 80; }
+
+.bwfx-shake-soft { animation: bwfx-shake-soft .22s linear; }
+.bwfx-shake-heavy { animation: bwfx-shake-heavy .38s linear; }
+.bwfx-flash-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 79;
+  pointer-events: none;
+  opacity: 0;
+  background: #fff;
+  mix-blend-mode: screen;
+}
+.bwfx-flash-overlay.is-active { animation: bwfx-flash .24s ease-out forwards; }
+.bwfx-region-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 9rem rgba(0,0,0,.42);
+}
+.bwfx-preview-shell {
+  min-height: 100vh;
+  padding: 16px;
+  color: #e7f2ff;
+  background: radial-gradient(ellipse at 50% 0%, #1c2b43 0%, #090d16 60%, #05070c 100%);
+  font-family: system-ui, sans-serif;
+}
+.bwfx-preview-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 940px);
+  height: min(68vh, 620px);
+  min-height: 400px;
+  margin: 16px auto;
+  overflow: hidden;
+  border: 1px solid rgba(150,220,255,.25);
+  border-radius: 14px;
+  background: #101522;
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+}
+.bwfx-preview-stage .preview-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: .18;
+  background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+.bwfx-preview-stage .preview-core {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 17%;
+  width: 70px;
+  height: 70px;
+  transform: translateX(-50%);
+  border: 2px solid rgba(255,100,130,.9);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff9caa 0 8%, #9d243d 30%, #210d20 70%);
+  box-shadow: 0 0 20px #ff315c, 0 0 70px rgba(255,40,90,.45);
+}
+.bwfx-preview-stage .preview-player {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 12%;
+  width: 20px;
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 45% 45% 30% 30%;
+  background: linear-gradient(90deg,#8deaff,#e8ffff 50%,#4d9fc5);
+  box-shadow: 0 0 18px rgba(90,220,255,.9);
+}
+.bwfx-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 940px);
+  margin: 0 auto;
+}
+.bwfx-preview-controls button {
+  border: 1px solid rgba(150,220,255,.3);
+  border-radius: 9px;
+  padding: 10px 13px;
+  color: #eaf7ff;
+  background: rgba(20,32,50,.9);
+  font: inherit;
+  cursor: pointer;
+}
+.bwfx-preview-controls button:hover { background: rgba(40,67,96,.95); }
+.bwfx-preview-caption {
+  width: min(100%, 940px);
+  margin: 0 auto;
+  color: #a9bfd5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@keyframes bwfx-shake-soft {
+  0%,100% { transform: translate(0,0); }
+  25% { transform: translate(-3px,1px); }
+  50% { transform: translate(2px,-2px); }
+  75% { transform: translate(-1px,2px); }
+}
+@keyframes bwfx-shake-heavy {
+  0%,100% { transform: translate(0,0); }
+  15% { transform: translate(-7px,3px); }
+  30% { transform: translate(6px,-4px); }
+  45% { transform: translate(-5px,-2px); }
+  60% { transform: translate(5px,4px); }
+  75% { transform: translate(-3px,2px); }
+}
+@keyframes bwfx-flash {
+  0% { opacity: .82; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bwfx-shake-soft, .bwfx-shake-heavy { animation: none !important; }
+}
+
+/* v0.39 integration: preserve the original canvas and keep all FX below interactive HUD. */
+#app > #game { z-index: 1; }
+#app > .bwfx-scene-canvas { z-index: 2; }
+#app > .bwfx-effect-layer { z-index: 4; }
